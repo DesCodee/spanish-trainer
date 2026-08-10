@@ -1,3 +1,5 @@
+export type Lang = 'ru' | 'en';
+
 export interface Card {
   id: string;
   spanish: string;
@@ -19,6 +21,47 @@ export interface Level {
   title: { ru: string; en: string };
   lessons: Lesson[];
 }
+
+export const ui = {
+  ru: {
+    appName: 'Spanish Trainer',
+    subtitle: 'Заучивай фразы быстро',
+    progress: 'Прогресс',
+    streak: 'Дней подряд',
+    levels: 'Уровни',
+    lessons: 'Уроки',
+    lesson: 'Урок',
+    start: 'Начать',
+    back: 'Назад',
+    phrase: 'Фраза',
+    verb: 'Глагол',
+    show: 'Показать перевод',
+    next: 'Дальше',
+    hide: 'Скрыть',
+    restart: 'Начать заново',
+    tapToReveal: 'Нажми «Показать»',
+    completed: 'пройдено',
+  },
+  en: {
+    appName: 'Spanish Trainer',
+    subtitle: 'Learn phrases fast',
+    progress: 'Progress',
+    streak: 'Day streak',
+    levels: 'Levels',
+    lessons: 'Lessons',
+    lesson: 'Lesson',
+    start: 'Start',
+    back: 'Back',
+    phrase: 'Phrase',
+    verb: 'Verb',
+    show: 'Show translation',
+    next: 'Next',
+    hide: 'Hide',
+    restart: 'Restart',
+    tapToReveal: 'Tap "Show"',
+    completed: 'completed',
+  },
+};
 
 export const levels: Level[] = [
   {
@@ -148,4 +191,11 @@ export const levels: Level[] = [
           { id: "c55", spanish: "Reservación", ru: "Бронь", en: "Reservation", type: "phrase" },
           { id: "c56", spanish: "¿Dónde queda...?", ru: "Где находится...?", en: "Where is... located?", type: "phrase" },
           { id: "c57", spanish: "Izquierda", ru: "Налево", en: "Left", type: "phrase" },
-          { id: "c58", spanish: "Derecha", ru: "Н
+          { id: "c58", spanish: "Derecha", ru: "Направо", en: "Right", type: "phrase" },
+          { id: "c59", spanish: "Cerca", ru: "Рядом", en: "Near", type: "phrase" },
+          { id: "c60", spanish: "Lejos", ru: "Далеко", en: "Far", type: "phrase" },
+        ],
+      },
+    ],
+  },
+];

@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import "./globals.css";
+import "./globals.css"; // ← ЭТО ОБЯЗАТЕЛЬНО
 
 export const metadata: Metadata = {
   title: "Spanish Trainer",
-  description: "Быстрый тренажер испанских фраз",
+  description: "Learn Spanish fast",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
