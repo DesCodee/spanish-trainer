@@ -4,6 +4,7 @@ const config: Config = {
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./hooks/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
@@ -24,21 +25,17 @@ const config: Config = {
       },
       animation: {
         "card-in": "cardIn 0.4s cubic-bezier(0.22, 1, 0.36, 1)",
-        "fade-up": "fadeUp 0.3s ease-out",
-        "pulse-soft": "pulseSoft 2s ease-in-out infinite",
+        shake: "shake 0.35s ease-in-out",
       },
       keyframes: {
         cardIn: {
           "0%": { opacity: "0", transform: "translateY(20px) scale(0.96)" },
           "100%": { opacity: "1", transform: "translateY(0) scale(1)" },
         },
-        fadeUp: {
-          "0%": { opacity: "0", transform: "translateY(8px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        pulseSoft: {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0.7" },
+        shake: {
+          "0%, 100%": { transform: "translateX(0)" },
+          "25%": { transform: "translateX(-10px)" },
+          "75%": { transform: "translateX(10px)" },
         },
       },
     },
