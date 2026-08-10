@@ -52,8 +52,8 @@ export default function LessonSelect({ level, lang, t, onBack, onSelect, complet
                   <h3 className="text-base font-semibold text-textPrimary">{lesson.title[lang]}</h3>
                   <p className="text-sm text-textMuted mt-1">{lesson.description[lang]}</p>
                   <p className="text-xs text-textMuted mt-2">
-                    {lesson.phrases.length} {t.phrase.toLowerCase()}
-                  </p>
+  {lesson.cards.length} {t.phrase.toLowerCase()}
+</p>
                 </div>
                 {isLocked ? (
                   <Lock size={18} className="text-textMuted ml-3" />

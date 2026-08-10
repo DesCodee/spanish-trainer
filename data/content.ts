@@ -1,23 +1,24 @@
 export type Lang = 'ru' | 'en';
 
-export interface Phrase {
-  id: number;
+export interface Card {
+  id: string;
   spanish: string;
-  translation: Record<Lang, string>;
-  type: 'phrase' | 'verb';
+  ru: string;
+  en: string;
+  type: "phrase" | "verb";
   hint?: string;
 }
 
 export interface Lesson {
   id: string;
-  title: Record<Lang, string>;
-  description: Record<Lang, string>;
-  phrases: Phrase[];
+  title: { ru: string; en: string };
+  description: { ru: string; en: string };
+  cards: Card[];
 }
 
 export interface Level {
   id: string;
-  title: Record<Lang, string>;
+  title: { ru: string; en: string };
   lessons: Lesson[];
 }
 
@@ -64,155 +65,135 @@ export const ui = {
 
 export const levels: Level[] = [
   {
-    id: 'a1-1',
-    title: { ru: 'Уровень 1: Старт', en: 'Level 1: Start' },
+    id: "l1",
+    title: { ru: "Старт и выживание", en: "Start & Survival" },
     lessons: [
       {
-        id: 'l1',
-        title: { ru: 'Приветствия', en: 'Greetings' },
-        description: { ru: 'Hola, gracias, por favor', en: 'Hello, thanks, please' },
-        phrases: [
-          { id: 1, spanish: 'Hola', translation: { ru: 'Привет', en: 'Hello' }, type: 'phrase' },
-          { id: 2, spanish: 'Buenos días', translation: { ru: 'Доброе утро', en: 'Good morning' }, type: 'phrase' },
-          { id: 3, spanish: 'Buenas noches', translation: { ru: 'Доброй ночи', en: 'Good night' }, type: 'phrase' },
-          { id: 4, spanish: 'Gracias', translation: { ru: 'Спасибо', en: 'Thank you' }, type: 'phrase' },
-          { id: 5, spanish: 'Por favor', translation: { ru: 'Пожалуйста', en: 'Please' }, type: 'phrase' },
-          { id: 6, spanish: 'De nada', translation: { ru: 'Пожалуйста (ответ)', en: 'You\'re welcome' }, type: 'phrase' },
-          { id: 7, spanish: '¿Cómo estás?', translation: { ru: 'Как дела?', en: 'How are you?' }, type: 'phrase' },
-          { id: 8, spanish: 'Mucho gusto', translation: { ru: 'Очень приятно', en: 'Nice to meet you' }, type: 'phrase' },
-          { id: 9, spanish: 'Me llamo...', translation: { ru: 'Меня зовут...', en: 'My name is...' }, type: 'phrase' },
-          { id: 10, spanish: 'Adiós', translation: { ru: 'До свидания', en: 'Goodbye' }, type: 'phrase' },
+        id: "l1-1",
+        title: { ru: "Приветствия", en: "Greetings" },
+        description: { ru: "Hola, gracias, por favor", en: "Hello, thanks, please" },
+        cards: [
+          { id: "c1", spanish: "Hola", ru: "Привет", en: "Hello", type: "phrase" },
+          { id: "c2", spanish: "Buenos días", ru: "Доброе утро", en: "Good morning", type: "phrase" },
+          { id: "c3", spanish: "Buenas tardes", ru: "Добрый день", en: "Good afternoon", type: "phrase" },
+          { id: "c4", spanish: "Buenas noches", ru: "Добрый вечер", en: "Good evening", type: "phrase" },
+          { id: "c5", spanish: "Gracias", ru: "Спасибо", en: "Thank you", type: "phrase" },
+          { id: "c6", spanish: "Por favor", ru: "Пожалуйста", en: "Please", type: "phrase" },
+          { id: "c7", spanish: "De nada", ru: "Не за что", en: "You're welcome", type: "phrase" },
+          { id: "c8", spanish: "Mucho gusto", ru: "Очень приятно", en: "Nice to meet you", type: "phrase" },
         ],
       },
       {
-        id: 'l2',
-        title: { ru: 'Вопросы в городе', en: 'City Questions' },
-        description: { ru: 'Ориентация и цены', en: 'Orientation and prices' },
-        phrases: [
-          { id: 11, spanish: '¿Dónde está...?', translation: { ru: 'Где находится...?', en: 'Where is...?' }, type: 'phrase' },
-          { id: 12, spanish: '¿Cuánto cuesta?', translation: { ru: 'Сколько стоит?', en: 'How much is it?' }, type: 'phrase' },
-          { id: 13, spanish: 'La calle', translation: { ru: 'Улица', en: 'Street' }, type: 'phrase' },
-          { id: 14, spanish: 'El baño', translation: { ru: 'Туалет', en: 'Bathroom' }, type: 'phrase' },
-          { id: 15, spanish: 'La entrada', translation: { ru: 'Вход', en: 'Entrance' }, type: 'phrase' },
-          { id: 16, spanish: 'La salida', translation: { ru: 'Выход', en: 'Exit' }, type: 'phrase' },
-          { id: 17, spanish: 'A la derecha', translation: { ru: 'Направо', en: 'To the right' }, type: 'phrase' },
-          { id: 18, spanish: 'A la izquierda', translation: { ru: 'Налево', en: 'To the left' }, type: 'phrase' },
-          { id: 19, spanish: '¿Dónde vives?', translation: { ru: 'Где ты живешь?', en: 'Where do you live?' }, type: 'phrase' },
-          { id: 20, spanish: 'El hotel', translation: { ru: 'Отель', en: 'Hotel' }, type: 'phrase' },
+        id: "l1-2",
+        title: { ru: "Базовые вопросы", en: "Basic Questions" },
+        description: { ru: "¿Dónde está?, ¿Cuánto cuesta?", en: "Where is?, How much?" },
+        cards: [
+          { id: "c9", spanish: "¿Cómo estás?", ru: "Как дела?", en: "How are you?", type: "phrase" },
+          { id: "c10", spanish: "¿Qué tal?", ru: "Как поживаешь?", en: "What's up?", type: "phrase" },
+          { id: "c11", spanish: "¿Dónde está...?", ru: "Где находится...?", en: "Where is...?", type: "phrase" },
+          { id: "c12", spanish: "¿Cuánto cuesta?", ru: "Сколько стоит?", en: "How much is it?", type: "phrase" },
+          { id: "c13", spanish: "¿Qué hora es?", ru: "Который час?", en: "What time is it?", type: "phrase" },
+          { id: "c14", spanish: "¿Cómo te llamas?", ru: "Как тебя зовут?", en: "What's your name?", type: "phrase" },
+          { id: "c15", spanish: "¿De dónde eres?", ru: "Откуда ты?", en: "Where are you from?", type: "phrase" },
+          { id: "c16", spanish: "¿Entiendes?", ru: "Ты понимаешь?", en: "Do you understand?", type: "phrase" },
         ],
       },
       {
-        id: 'l3',
-        title: { ru: 'Базовые глаголы', en: 'Basic Verbs' },
-        description: { ru: 'Ser, Estar, Tener, Ir', en: 'Ser, Estar, Tener, Ir' },
-        phrases: [
-          { id: 21, spanish: 'Ser', translation: { ru: 'Быть (сущность)', en: 'To be (essence)' }, type: 'verb', hint: 'soy, eres, es' },
-          { id: 22, spanish: 'Estar', translation: { ru: 'Быть (состояние)', en: 'To be (state)' }, type: 'verb', hint: 'estoy, estás, está' },
-          { id: 23, spanish: 'Tener', translation: { ru: 'Иметь', en: 'To have' }, type: 'verb', hint: 'tengo, tienes, tiene' },
-          { id: 24, spanish: 'Ir', translation: { ru: 'Идти', en: 'To go' }, type: 'verb', hint: 'voy, vas, va' },
-          { id: 25, spanish: 'Hacer', translation: { ru: 'Делать', en: 'To do/make' }, type: 'verb', hint: 'hago, haces, hace' },
-          { id: 26, spanish: 'Venir', translation: { ru: 'Приходить', en: 'To come' }, type: 'verb', hint: 'vengo, vienes, viene' },
-          { id: 27, spanish: 'Decir', translation: { ru: 'Говорить', en: 'To say' }, type: 'verb', hint: 'digo, dices, dice' },
-          { id: 28, spanish: 'Ver', translation: { ru: 'Видеть', en: 'To see' }, type: 'verb', hint: 'veo, ves, ve' },
-          { id: 29, spanish: 'Querer', translation: { ru: 'Хотеть', en: 'To want' }, type: 'verb', hint: 'quiero, quieres, quiere' },
-          { id: 30, spanish: 'Poder', translation: { ru: 'Мочь', en: 'To be able' }, type: 'verb', hint: 'puedo, puedes, puede' },
+        id: "l1-3",
+        title: { ru: "Главные глаголы", en: "Essential Verbs" },
+        description: { ru: "Ser, Estar, Tener, Ir", en: "Ser, Estar, Tener, Ir" },
+        cards: [
+          { id: "c17", spanish: "Ser", ru: "Быть (сущность)", en: "To be (essence)", type: "verb", hint: "soy, eres, es" },
+          { id: "c18", spanish: "Estar", ru: "Быть (состояние)", en: "To be (state)", type: "verb", hint: "estoy, estás, está" },
+          { id: "c19", spanish: "Tener", ru: "Иметь", en: "To have", type: "verb", hint: "tengo, tienes, tiene" },
+          { id: "c20", spanish: "Ir", ru: "Идти", en: "To go", type: "verb", hint: "voy, vas, va" },
+          { id: "c21", spanish: "Hacer", ru: "Делать", en: "To do/make", type: "verb", hint: "hago, haces, hace" },
+          { id: "c22", spanish: "Querer", ru: "Хотеть", en: "To want", type: "verb", hint: "quiero, quieres, quiere" },
         ],
       },
     ],
   },
   {
-    id: 'a1-2',
-    title: { ru: 'Уровень 2: Быт', en: 'Level 2: Daily Life' },
+    id: "l2",
+    title: { ru: "Повседневная жизнь", en: "Daily Life" },
     lessons: [
       {
-        id: 'l4',
-        title: { ru: 'Еда и кафе', en: 'Food & Cafe' },
-        description: { ru: 'Заказ в ресторане', en: 'Ordering at a restaurant' },
-        phrases: [
-          { id: 31, spanish: 'La comida', translation: { ru: 'Еда', en: 'Food' }, type: 'phrase' },
-          { id: 32, spanish: 'El agua', translation: { ru: 'Вода', en: 'Water' }, type: 'phrase' },
-          { id: 33, spanish: 'El café', translation: { ru: 'Кофе', en: 'Coffee' }, type: 'phrase' },
-          { id: 34, spanish: 'La cuenta', translation: { ru: 'Счет', en: 'Bill' }, type: 'phrase' },
-          { id: 35, spanish: 'Quiero pedir...', translation: { ru: 'Я хочу заказать...', en: 'I want to order...' }, type: 'phrase' },
-          { id: 36, spanish: '¿Tienen...?', translation: { ru: 'У вас есть...?', en: 'Do you have...?' }, type: 'phrase' },
-          { id: 37, spanish: 'Comer', translation: { ru: 'Есть', en: 'To eat' }, type: 'verb', hint: 'como, comes, come' },
-          { id: 38, spanish: 'Beber', translation: { ru: 'Пить', en: 'To drink' }, type: 'verb', hint: 'bebo, bebes, bebe' },
-          { id: 39, spanish: 'Pagar', translation: { ru: 'Платить', en: 'To pay' }, type: 'verb', hint: 'pago, pagas, paga' },
-          { id: 40, spanish: 'Pedir', translation: { ru: 'Заказывать', en: 'To order' }, type: 'verb', hint: 'pido, pides, pide' },
+        id: "l2-1",
+        title: { ru: "Еда и кафе", en: "Food & Cafe" },
+        description: { ru: "Заказ, меню, счет", en: "Order, menu, bill" },
+        cards: [
+          { id: "c23", spanish: "Agua", ru: "Вода", en: "Water", type: "phrase" },
+          { id: "c24", spanish: "Café", ru: "Кофе", en: "Coffee", type: "phrase" },
+          { id: "c25", spanish: "Pan", ru: "Хлеб", en: "Bread", type: "phrase" },
+          { id: "c26", spanish: "Carne", ru: "Мясо", en: "Meat", type: "phrase" },
+          { id: "c27", spanish: "Pollo", ru: "Курица", en: "Chicken", type: "phrase" },
+          { id: "c28", spanish: "Fruta", ru: "Фрукт", en: "Fruit", type: "phrase" },
+          { id: "c29", spanish: "Cerveza", ru: "Пиво", en: "Beer", type: "phrase" },
+          { id: "c30", spanish: "La cuenta, por favor", ru: "Счет, пожалуйста", en: "The bill, please", type: "phrase" },
         ],
       },
       {
-        id: 'l5',
-        title: { ru: 'Числа и время', en: 'Numbers & Time' },
-        description: { ru: 'Время и дни недели', en: 'Time and days' },
-        phrases: [
-          { id: 41, spanish: 'Uno, dos, tres', translation: { ru: 'Один, два, три', en: 'One, two, three' }, type: 'phrase' },
-          { id: 42, spanish: '¿Qué hora es?', translation: { ru: 'Который час?', en: 'What time is it?' }, type: 'phrase' },
-          { id: 43, spanish: 'Hoy', translation: { ru: 'Сегодня', en: 'Today' }, type: 'phrase' },
-          { id: 44, spanish: 'Mañana', translation: { ru: 'Завтра', en: 'Tomorrow' }, type: 'phrase' },
-          { id: 45, spanish: 'Ayer', translation: { ru: 'Вчера', en: 'Yesterday' }, type: 'phrase' },
-          { id: 46, spanish: 'Lunes', translation: { ru: 'Понедельник', en: 'Monday' }, type: 'phrase' },
-          { id: 47, spanish: 'Viernes', translation: { ru: 'Пятница', en: 'Friday' }, type: 'phrase' },
-          { id: 48, spanish: 'La semana', translation: { ru: 'Неделя', en: 'Week' }, type: 'phrase' },
-          { id: 49, spanish: 'El mes', translation: { ru: 'Месяц', en: 'Month' }, type: 'phrase' },
-          { id: 50, spanish: 'El año', translation: { ru: 'Год', en: 'Year' }, type: 'phrase' },
+        id: "l2-2",
+        title: { ru: "Числа и время", en: "Numbers & Time" },
+        description: { ru: "Счет, дни, часы", en: "Counting, days, hours" },
+        cards: [
+          { id: "c31", spanish: "Uno, dos, tres", ru: "Один, два, три", en: "One, two, three", type: "phrase" },
+          { id: "c32", spanish: "Diez", ru: "Десять", en: "Ten", type: "phrase" },
+          { id: "c33", spanish: "Cien", ru: "Сто", en: "One hundred", type: "phrase" },
+          { id: "c34", spanish: "Hoy", ru: "Сегодня", en: "Today", type: "phrase" },
+          { id: "c35", spanish: "Mañana", ru: "Завтра", en: "Tomorrow", type: "phrase" },
+          { id: "c36", spanish: "Ayer", ru: "Вчера", en: "Yesterday", type: "phrase" },
+          { id: "c37", spanish: "Ahora", ru: "Сейчас", en: "Now", type: "phrase" },
+          { id: "c38", spanish: "Después", ru: "Потом", en: "Later", type: "phrase" },
         ],
       },
       {
-        id: 'l6',
-        title: { ru: 'Покупки', en: 'Shopping' },
-        description: { ru: 'Базовый шопинг', en: 'Basic shopping' },
-        phrases: [
-          { id: 51, spanish: 'La tienda', translation: { ru: 'Магазин', en: 'Store' }, type: 'phrase' },
-          { id: 52, spanish: 'Comprar', translation: { ru: 'Покупать', en: 'To buy' }, type: 'verb', hint: 'compro, compras, compra' },
-          { id: 53, spanish: 'El precio', translation: { ru: 'Цена', en: 'Price' }, type: 'phrase' },
-          { id: 54, spanish: 'Caro', translation: { ru: 'Дорого', en: 'Expensive' }, type: 'phrase' },
-          { id: 55, spanish: 'Barato', translation: { ru: 'Дешево', en: 'Cheap' }, type: 'phrase' },
-          { id: 56, spanish: '¿Me lo puede envolver?', translation: { ru: 'Можете завернуть?', en: 'Can you wrap it?' }, type: 'phrase' },
-          { id: 57, spanish: 'La talla', translation: { ru: 'Размер', en: 'Size' }, type: 'phrase' },
-          { id: 58, spanish: 'El color', translation: { ru: 'Цвет', en: 'Color' }, type: 'phrase' },
-          { id: 59, spanish: '¿Aceptan tarjeta?', translation: { ru: 'Принимаете карту?', en: 'Do you accept cards?' }, type: 'phrase' },
-          { id: 60, spanish: 'El descuento', translation: { ru: 'Скидка', en: 'Discount' }, type: 'phrase' },
+        id: "l2-3",
+        title: { ru: "Покупки", en: "Shopping" },
+        description: { ru: "В магазине и на рынке", en: "In store and market" },
+        cards: [
+          { id: "c39", spanish: "Quiero comprar...", ru: "Я хочу купить...", en: "I want to buy...", type: "phrase" },
+          { id: "c40", spanish: "¿Tienes...?", ru: "У вас есть...?", en: "Do you have...?", type: "phrase" },
+          { id: "c41", spanish: "Es muy caro", ru: "Это очень дорого", en: "It's very expensive", type: "phrase" },
+          { id: "c42", spanish: "Es barato", ru: "Это дешево", en: "It's cheap", type: "phrase" },
+          { id: "c43", spanish: "Solo miro", ru: "Я просто смотрю", en: "Just looking", type: "phrase" },
+          { id: "c44", spanish: "¿Puedo pagar con tarjeta?", ru: "Могу заплатить картой?", en: "Can I pay by card?", type: "phrase" },
         ],
       },
     ],
   },
   {
-    id: 'a2-1',
-    title: { ru: 'Уровень 3: Действия', en: 'Level 3: Actions' },
+    id: "l3",
+    title: { ru: "Действия и движение", en: "Actions & Movement" },
     lessons: [
       {
-        id: 'l7',
-        title: { ru: 'Глаголы наст. времени', en: 'Present Tense Verbs' },
-        description: { ru: 'Правильные -ar, -er, -ir', en: 'Regular -ar, -er, -ir' },
-        phrases: [
-          { id: 61, spanish: 'Hablar', translation: { ru: 'Говорить', en: 'To speak' }, type: 'verb', hint: 'hablo, hablas, habla' },
-          { id: 62, spanish: 'Comer', translation: { ru: 'Есть', en: 'To eat' }, type: 'verb', hint: 'como, comes, come' },
-          { id: 63, spanish: 'Vivir', translation: { ru: 'Жить', en: 'To live' }, type: 'verb', hint: 'vivo, vives, vive' },
-          { id: 64, spanish: 'Trabajar', translation: { ru: 'Работать', en: 'To work' }, type: 'verb', hint: 'trabajo, trabajas, trabaja' },
-          { id: 65, spanish: 'Estudiar', translation: { ru: 'Учиться', en: 'To study' }, type: 'verb', hint: 'estudio, estudias, estudia' },
-          { id: 66, spanish: 'Escribir', translation: { ru: 'Писать', en: 'To write' }, type: 'verb', hint: 'escribo, escribes, escribe' },
-          { id: 67, spanish: 'Leer', translation: { ru: 'Читать', en: 'To read' }, type: 'verb', hint: 'leo, lees, lee' },
-          { id: 68, spanish: 'Correr', translation: { ru: 'Бегать', en: 'To run' }, type: 'verb', hint: 'corro, corres, corre' },
-          { id: 69, spanish: 'Abrir', translation: { ru: 'Открывать', en: 'To open' }, type: 'verb', hint: 'abro, abres, abre' },
-          { id: 70, spanish: 'Recibir', translation: { ru: 'Получать', en: 'To receive' }, type: 'verb', hint: 'recibo, recibes, recibe' },
+        id: "l3-1",
+        title: { ru: "Глаголы настоящего", en: "Present Tense Verbs" },
+        description: { ru: "Правильные глаголы -ar, -er, -ir", en: "Regular verbs -ar, -er, -ir" },
+        cards: [
+          { id: "c45", spanish: "Hablar", ru: "Говорить", en: "To speak", type: "verb", hint: "hablo, hablas, habla" },
+          { id: "c46", spanish: "Comer", ru: "Есть", en: "To eat", type: "verb", hint: "como, comes, come" },
+          { id: "c47", spanish: "Vivir", ru: "Жить", en: "To live", type: "verb", hint: "vivo, vives, vive" },
+          { id: "c48", spanish: "Trabajar", ru: "Работать", en: "To work", type: "verb", hint: "trabajo, trabajas, trabaja" },
+          { id: "c49", spanish: "Beber", ru: "Пить", en: "To drink", type: "verb", hint: "bebo, bebes, bebe" },
+          { id: "c50", spanish: "Escribir", ru: "Писать", en: "To write", type: "verb", hint: "escribo, escribes, escribe" },
         ],
       },
       {
-        id: 'l8',
-        title: { ru: 'Путешествия', en: 'Travel' },
-        description: { ru: 'Транспорт и отели', en: 'Transport and hotels' },
-        phrases: [
-          { id: 71, spanish: 'El avión', translation: { ru: 'Самолет', en: 'Airplane' }, type: 'phrase' },
-          { id: 72, spanish: 'El tren', translation: { ru: 'Поезд', en: 'Train' }, type: 'phrase' },
-          { id: 73, spanish: 'La estación', translation: { ru: 'Вокзал', en: 'Station' }, type: 'phrase' },
-          { id: 74, spanish: 'El billete', translation: { ru: 'Билет', en: 'Ticket' }, type: 'phrase' },
-          { id: 75, spanish: 'La maleta', translation: { ru: 'Чемодан', en: 'Suitcase' }, type: 'phrase' },
-          { id: 76, spanish: 'El pasaporte', translation: { ru: 'Паспорт', en: 'Passport' }, type: 'phrase' },
-          { id: 77, spanish: 'La reserva', translation: { ru: 'Бронь', en: 'Reservation' }, type: 'phrase' },
-          { id: 78, spanish: 'El vuelo', translation: { ru: 'Рейс', en: 'Flight' }, type: 'phrase' },
-          { id: 79, spanish: 'Salir', translation: { ru: 'Уходить', en: 'To leave' }, type: 'verb', hint: 'salgo, sales, sale' },
-          { id: 80, spanish: 'Llegar', translation: { ru: 'Приезжать', en: 'To arrive' }, type: 'verb', hint: 'llego, llegas, llega' },
+        id: "l3-2",
+        title: { ru: "Путешествия", en: "Travel" },
+        description: { ru: "Транспорт, отели, дорога", en: "Transport, hotels, road" },
+        cards: [
+          { id: "c51", spanish: "Aeropuerto", ru: "Аэропорт", en: "Airport", type: "phrase" },
+          { id: "c52", spanish: "Estación de tren", ru: "Вокзал", en: "Train station", type: "phrase" },
+          { id: "c53", spanish: "Billete", ru: "Билет", en: "Ticket", type: "phrase" },
+          { id: "c54", spanish: "Hotel", ru: "Отель", en: "Hotel", type: "phrase" },
+          { id: "c55", spanish: "Reservación", ru: "Бронь", en: "Reservation", type: "phrase" },
+          { id: "c56", spanish: "¿Dónde queda...?", ru: "Где находится...?", en: "Where is... located?", type: "phrase" },
+          { id: "c57", spanish: "Izquierda", ru: "Налево", en: "Left", type: "phrase" },
+          { id: "c58", spanish: "Derecha", ru: "Направо", en: "Right", type: "phrase" },
+          { id: "c59", spanish: "Cerca", ru: "Рядом", en: "Near", type: "phrase" },
+          { id: "c60", spanish: "Lejos", ru: "Далеко", en: "Far", type: "phrase" },
         ],
       },
     ],

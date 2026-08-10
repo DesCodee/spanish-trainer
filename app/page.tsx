@@ -58,10 +58,9 @@ export default function Home() {
 
   const handleNext = useCallback(() => {
     if (!selectedLesson) return;
-    if (index < selectedLesson.phrases.length - 1) {
+    if (index < selectedLesson.cards.length - 1) {
       setIndex((prev) => prev + 1);
     } else {
-      // Урок пройден
       const newCompleted = [...new Set([...completedLessons, selectedLesson.id])];
       setCompletedLessons(newCompleted);
       localStorage.setItem("completedLessons", JSON.stringify(newCompleted));
@@ -128,17 +127,17 @@ export default function Home() {
           </div>
           <ProgressBar
             current={index + 1}
-            total={selectedLesson.phrases.length}
+            total={selectedLesson.cards.length}
             streak={streak}
             lang={lang}
             t={t}
           />
           <Flashcard
-            phrase={selectedLesson.phrases[index]}
+            card={selectedLesson.cards[index]}
             lang={lang}
             t={t}
             onNext={handleNext}
-            isLast={index === selectedLesson.phrases.length - 1}
+            isLast={index === selectedLesson.cards.length - 1}
           />
         </>
       )}
